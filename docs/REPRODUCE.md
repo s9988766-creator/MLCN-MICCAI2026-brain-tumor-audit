@@ -97,13 +97,35 @@ plus Grad-CAM extraction over 3,062 slices). Per-step runtimes are in
 
 ### Skipping training
 
-Most analyses do not need the checkpoints.
+Most of the audit reproduces without a GPU, without the dataset, and without
+retraining. What you need depends on which level you want to check:
+
+| Audit level | What it measures | What you need |
+|---|---|---|
+| Classification accuracy | 96.46 ± 1.39 %, macro F1, per-class, patient-level vote | **nothing** — already in this repository |
+| I — Representation geometry | clustering ARI 0.904 vs. 0.260 / 0.256 | `oof-features.zip` from the [latest release](https://github.com/s9988766-creator/MLCN-MICCAI2026-brain-tumor-audit/releases/latest) (33.5 MB) |
+| II — Radiomic alignment | ρ₀.₅ 5.6 % → 24.5 % | same 33.5 MB download |
+| III — Spatial attention | Grad-CAM specificity 0.608 | the five fold checkpoints (90 MB each) **and** the dataset |
+
 `results/tables/02_5fold_oof_predictions.csv` holds all 3,062 out-of-fold
-predictions (`stem, class_id, class_name, fold, pred`), so any prediction-level
-analysis — per-class metrics, patient-level majority vote, confusion structure,
-bootstrap CIs — reproduces from this repository alone, with no GPU and no dataset
-download. Only the representation-level audits (clustering, radiomic alignment,
-Grad-CAM) need the feature arrays, and therefore the checkpoints.
+predictions (`stem, class_id, class_name, fold, pred`), which is why the first
+row needs nothing: per-class metrics, patient-level majority vote, confusion
+structure and bootstrap CIs all derive from it.
+
+Levels I and II need the out-of-fold embeddings, which are too large to version
+but are published as release assets. To use them, extract into your
+`$MLCN_PROJECT` directory — the path `python src/pipeline_config.py` reports as
+`PROJECT`:
+
+```bash
+unzip oof-features.zip -d "$MLCN_PROJECT"          # -> $MLCN_PROJECT/features/
+python scripts/run_pipeline.py --only oof_perfold oof_category_breakdown \
+                                      oof_perclass_alignment radiomics_5fold_baseline
+```
+
+Fold checkpoints install the same way, into `$MLCN_PROJECT/models/`. Verify any
+download against `SHA256SUMS.txt` in the release. Level III additionally needs
+the crops and masks, so it requires the dataset and a run of `01_preprocess`.
 
 ---
 

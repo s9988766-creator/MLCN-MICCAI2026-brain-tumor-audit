@@ -109,10 +109,16 @@ setup, obtaining the data, and the known rough edges. Then:
 
 Most analyses need no GPU and no dataset download:
 [`results/tables/02_5fold_oof_predictions.csv`](results/tables/02_5fold_oof_predictions.csv)
-holds all 3,062 out-of-fold predictions, so any prediction-level result
-reproduces from this repository alone. Only the representation-level audits
-(clustering, radiomic alignment, Grad-CAM) require re-extracting features, and
-therefore retraining the five fold models (~4 GPU-hours on a T4).
+holds all 3,062 out-of-fold predictions, so every accuracy figure reproduces from
+this repository alone.
+
+The representation-level audits need the out-of-fold embeddings, which are too
+large to version. They are published as **[release assets](https://github.com/s9988766-creator/MLCN-MICCAI2026-brain-tumor-audit/releases/latest)**
+instead: a 33.5 MB `oof-features.zip` reproduces audit levels I and II with no
+GPU and no dataset, and the five fold checkpoints (90 MB each) cover level III.
+Extract either into your `$MLCN_PROJECT` directory — see
+[docs/REPRODUCE.md](docs/REPRODUCE.md#skipping-training). Retraining from scratch
+is about 4 GPU-hours on a T4.
 
 ## Citation
 
