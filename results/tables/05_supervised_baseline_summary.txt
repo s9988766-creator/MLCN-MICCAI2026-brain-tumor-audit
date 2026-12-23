@@ -1,0 +1,32 @@
+Supervised baselines on 19 selected radiomic features
+================================================================
+
+Setup:
+  - Features: 19 radiomic features (post-selection from step 05)
+  - Train + valid: 2742 samples
+  - Test:          320 samples
+  - Bootstrap iterations for 95% CI: 1000
+
+Classifier               Acc              [95% CI]    Macro F1
+--------------------------------------------------------------
+KNN (k=5)             0.7719  [0.7281, 0.8187]      0.7517
+KNN (k=15)            0.7812  [0.7375, 0.8250]      0.7557
+SVM (RBF)             0.8531  [0.8125, 0.8906]      0.8362
+SVM (linear)          0.8250  [0.7812, 0.8688]      0.8106
+RandomForest          0.8156  [0.7749, 0.8562]      0.8002
+Logistic Reg.         0.8281  [0.7906, 0.8688]      0.8163
+
+Interpretation:
+  Best radiomic-only classifier: SVM (RBF) at 0.8531.
+  This is 0.1339 below the fine-tuned CNN (approx 0.987), confirming
+  that 19 handcrafted radiomic features alone are
+insufficient
+  to match CNN performance even under
+supervised learning.
+
+Narrative implication for the report:
+  This result supports the proposed story arc:
+    radiomics has signal -> moderate supervised accuracy ->
+    but unsupervised clustering is weak -> hypothesis: missing
+    nonlinear features -> use CNN -> 98.7% accuracy ->
+    verify via correlation matrix + Grad-CAM++.

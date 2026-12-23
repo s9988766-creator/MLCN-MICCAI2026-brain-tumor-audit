@@ -1,0 +1,7 @@
+AUG ABLATION on fold-1 held-out (n=542, FIXED across arms)
+     model  frac>0.5  median|r|  n_dims>0.5
+pretrained    0.0308     0.2219          63
+  weak-aug    0.1973     0.3718         404
+strong-aug    0.2119     0.3705         434
+
+If weak-aug > strong-aug, strong augmentation is the cause of the lower 5-fold correlation (CNN made invariant to intensity/rotation).

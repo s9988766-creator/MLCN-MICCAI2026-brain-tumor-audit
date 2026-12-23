@@ -1,0 +1,4 @@
+class_name,n,iou_mean,iou_median,iou_std,coverage_mean,specificity_mean
+glioma,137,0.288,0.308,0.139,0.375,0.554
+meningioma,72,0.398,0.431,0.141,0.475,0.727
+pituitary,111,0.441,0.448,0.166,0.651,0.572

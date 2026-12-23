@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this code or the result tables, please cite the paper below."
+title: "Do CNNs Learn Clinically Meaningful Imaging Representations? A Portable Multi-level Representation Audit for Brain Tumor MRI Classification"
+abstract: >-
+  A portable three-level audit of what a brain tumor MRI classifier has learned:
+  representation geometry (clustering against diagnosis), concept alignment
+  (per-dimension correlation with radiomic descriptors), and spatial attention
+  (Grad-CAM against ground-truth tumor masks). All metrics are computed
+  out-of-fold on the official patient-wise 5-fold split of Cheng et al. (2015).
+  The audit requires only a trained classifier, segmentation masks and a radiomic
+  descriptor set -- no architectural changes and no retraining.
+type: software
+license: MIT
+repository-code: "https://github.com/s9988766-creator/MLCN-MICCAI2026-brain-tumor-audit"
+url: "https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_035.pdf"
+authors:
+  - family-names: Lai
+    given-names: Bo-Wei
+    orcid: "https://orcid.org/0009-0008-2138-3887"
+    affiliation: "Department of Biomedical Engineering, National Yang Ming Chiao Tung University, Taipei, Taiwan"
+  - family-names: Chen
+    given-names: Li-Fen
+    email: lfchen@nycu.edu.tw
+    affiliation: "Institute of Brain Science, National Yang Ming Chiao Tung University, Taipei, Taiwan; Center for Advanced Radiology and Neuroimaging, National Yang Ming Chiao Tung University, Hsinchu, Taiwan"
+keywords:
+  - interpretability
+  - radiomics
+  - brain tumor MRI
+  - representation analysis
+  - Grad-CAM
+  - MICCAI
+preferred-citation:
+  type: conference-paper
+  title: "Do CNNs Learn Clinically Meaningful Imaging Representations? A Portable Multi-level Representation Audit for Brain Tumor MRI Classification"
+  authors:
+    - family-names: Lai
+      given-names: Bo-Wei
+      orcid: "https://orcid.org/0009-0008-2138-3887"
+    - family-names: Chen
+      given-names: Li-Fen
+  collection-title: "Machine Learning in Clinical Neuroimaging (MLCN), MICCAI 2026 Workshops"
+  collection-type: proceedings
+  publisher:
+    name: Springer
+  year: 2026
+  url: "https://papers.miccai.org/miccai-2026-sat/paper/MLCN_2026_035.pdf"
+references:
+  - type: article
+    title: "Enhanced Performance of Brain Tumor Classification via Tumor Region Augmentation and Partition"
+    authors:
+      - family-names: Cheng
+        given-names: Jun
+      - family-names: Huang
+        given-names: Wei
+      - family-names: Cao
+        given-names: Shuangliang
+      - family-names: Yang
+        given-names: Ru
+      - family-names: Yang
+        given-names: Wei
+      - family-names: Yun
+        given-names: Zhaoqiang
+      - family-names: Wang
+        given-names: Zhijian
+      - family-names: Feng
+        given-names: Qianjin
+    journal: "PLOS ONE"
+    volume: 10
+    issue: 10
+    start: e0140381
+    year: 2015
+    doi: "10.1371/journal.pone.0140381"
+    notes: "Source dataset. Cite this in any derived work."

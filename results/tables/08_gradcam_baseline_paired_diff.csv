@@ -1,0 +1,19 @@
+comparison,metric,paired_diff,ci_lo,ci_hi,significant_at_95
+fine_tuned vs random,iou_t5,0.2877,0.2692,0.3052,True
+fine_tuned vs random,iou_t3,0.3067,0.2901,0.3223,True
+fine_tuned vs random,coverage_t5,-0.0072,-0.0319,0.0175,False
+fine_tuned vs random,coverage_t3,0.0224,-0.0011,0.0447,False
+fine_tuned vs random,specificity_t5,0.5145,0.4862,0.5407,True
+fine_tuned vs random,specificity_t3,0.3802,0.3605,0.4006,True
+fine_tuned vs center_gauss,iou_t5,-0.2045,-0.2241,-0.1853,True
+fine_tuned vs center_gauss,iou_t3,0.0292,0.014,0.0454,True
+fine_tuned vs center_gauss,coverage_t5,-0.4164,-0.4429,-0.3891,True
+fine_tuned vs center_gauss,coverage_t3,-0.2349,-0.2573,-0.2103,True
+fine_tuned vs center_gauss,specificity_t5,0.0045,-0.0249,0.0322,False
+fine_tuned vs center_gauss,specificity_t3,0.0994,0.0788,0.1184,True
+fine_tuned vs pretrained_gradcam,iou_t5,0.1979,0.177,0.2192,True
+fine_tuned vs pretrained_gradcam,iou_t3,0.223,0.2042,0.2417,True
+fine_tuned vs pretrained_gradcam,coverage_t5,0.0948,0.0525,0.1323,True
+fine_tuned vs pretrained_gradcam,coverage_t3,0.0296,-0.0088,0.0727,False
+fine_tuned vs pretrained_gradcam,specificity_t5,0.3919,0.3598,0.4212,True
+fine_tuned vs pretrained_gradcam,specificity_t3,0.2896,0.2668,0.3117,True

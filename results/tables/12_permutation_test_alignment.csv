@@ -1,0 +1,9 @@
+cnn,statistic,observed,null_mean,null_std,z_score,p_value,significant_001,n_perm
+Pretrained,median_max_r,0.2469,0.059,0.0023,81.899,0.002,False,500
+Pretrained,max_max_r,0.8352,0.1337,0.0094,74.52,0.002,False,500
+Pretrained,frac_above_05,0.0522,0.0,0.0,52246093750.0,0.002,False,500
+Pretrained,frac_above_03,0.3545,0.0,0.0,354492187500.0,0.002,False,500
+Fine-tuned,median_max_r,0.4989,0.0601,0.0072,60.849,0.002,False,500
+Fine-tuned,max_max_r,0.7798,0.1254,0.0123,53.365,0.002,False,500
+Fine-tuned,frac_above_05,0.4961,0.0,0.0,496093750000.0,0.002,False,500
+Fine-tuned,frac_above_03,0.9546,0.0,0.0,954589843750.0,0.002,False,500

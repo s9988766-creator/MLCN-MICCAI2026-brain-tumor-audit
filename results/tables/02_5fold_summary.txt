@@ -1,0 +1,21 @@
+Official patient-wise 5-fold + balanced sampler + label smoothing 0.1 + strong aug + TTA
+per-fold acc: 1:0.9852, 2:0.9632, 3:0.9738, 4:0.9553, 5:0.9455
+mean +/- std : 0.9646 +/- 0.0139
+OOF accuracy : 0.9637
+
+              precision    recall  f1-score   support
+
+      glioma     0.9671    0.9881    0.9775      1426
+  meningioma     0.9550    0.9008    0.9271       706
+   pituitary     0.9649    0.9742    0.9695       930
+
+    accuracy                         0.9637      3062
+   macro avg     0.9623    0.9544    0.9580      3062
+weighted avg     0.9636    0.9637    0.9634      3062
+
+confusion (rows=true ['glioma', 'meningioma', 'pituitary']):
+[[1409   13    4]
+ [  41  636   29]
+ [   7   17  906]]
+
+(compare: single-split honest 0.9219 ; leaky 0.9903)

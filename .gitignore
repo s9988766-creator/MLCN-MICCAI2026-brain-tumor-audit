@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Generated artifacts. Everything the pipeline writes lands under $MLCN_PROJECT,
+# which defaults to ./_work. Never commit it: it is ~1 GB (720 MB of fold
+# checkpoints alone) and fully regenerable from src/.
+# ---------------------------------------------------------------------------
+_work/
+/data/raw/
+
+# Model checkpoints and dense feature arrays (regenerable, too large for git).
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# Run logs produced by the long-running OOF steps.
+*.log
+*.log.err
+*_pid.txt
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.venv-torch/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Word/Office lock files, in case manuscript drafts are ever added.
+~$*
+*.tmp
+~WRL*.tmp

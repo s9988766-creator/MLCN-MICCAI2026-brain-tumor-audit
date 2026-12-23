@@ -78,7 +78,41 @@ The evidence is indirect. Label supervision partly explains the diagnosis-aligne
 
 ## Repository contents
 
-The paper is available open access from the link above. `docs/` holds the README figure. `archive/` keeps the documentation of an **early exploratory version** of this project (single slice-level split, 99.03% accuracy). Those numbers are superseded by the patient-level protocol and are not comparable to the paper; see [archive/README.md](archive/README.md).
+The paper is available open access from the link above.
+
+| Path | Contents |
+|---|---|
+| [`src/`](src/) | The full pipeline, 43 scripts. Paths are environment-driven; [`src/pipeline_config.py`](src/pipeline_config.py) is the only place they live. |
+| [`data/`](data/README.md) | The patient-disjoint split and the official Cheng five-fold index. The imaging data itself is not redistributed — see the directory README for how to obtain it. |
+| [`results/`](results/) | Every number and figure in the paper: 35 tables in `tables/`, 19 figures in `figures/`. |
+| [`scripts/`](scripts/run_pipeline.py) | `run_pipeline.py`, which runs the audit in dependency order on any machine. |
+| [`docs/`](docs/) | Reproduction guide, pipeline graph, result-file map, and the README figure. |
+| [`archive/`](archive/README.md) | Documentation of an **early exploratory version** (single slice-level split, 99.03% accuracy). Superseded and not comparable to the paper. |
+
+### Reproducing
+
+```bash
+pip install -r requirements.txt
+python src/pipeline_config.py        # check resolved paths
+python scripts/run_pipeline.py       # run the audit
+```
+
+Start with **[docs/REPRODUCE.md](docs/REPRODUCE.md)**, which covers environment
+setup, obtaining the data, and the known rough edges. Then:
+
+- **[docs/PIPELINE.md](docs/PIPELINE.md)** — step dependency graph, what each
+  script reads and writes, model and training configuration, runtimes.
+- **[docs/RESULTS_MAP.md](docs/RESULTS_MAP.md)** — which file in `results/` backs
+  which number in the paper, and which files are superseded leftovers from the
+  early version. Read this before quoting any number from `results/`.
+- **[docs/SETUP_zh.md](docs/SETUP_zh.md)** — 中文版環境建置說明。
+
+Most analyses need no GPU and no dataset download:
+[`results/tables/02_5fold_oof_predictions.csv`](results/tables/02_5fold_oof_predictions.csv)
+holds all 3,062 out-of-fold predictions, so any prediction-level result
+reproduces from this repository alone. Only the representation-level audits
+(clustering, radiomic alignment, Grad-CAM) require re-extracting features, and
+therefore retraining the five fold models (~4 GPU-hours on a T4).
 
 ## Citation
 
@@ -90,6 +124,10 @@ The paper is available open access from the link above. `docs/` holds the README
   year      = {2026}
 }
 ```
+
+## License
+
+Code in `src/` and `scripts/` is released under the [MIT License](LICENSE). Result tables and figures in `results/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The brain tumor MRI data is covered by neither and is not redistributed here; it remains under the terms set by [Cheng et al. (2015)](https://doi.org/10.1371/journal.pone.0140381).
 
 ## Acknowledgments
 

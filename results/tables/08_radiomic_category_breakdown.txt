@@ -1,0 +1,44 @@
+Radiomic-category alignment breakdown
+============================================================
+Samples (val + test) : 993
+CNN dims             : 2048
+Bootstrap iterations : 500
+
+Categories detected:
+  First-order intensity      n= 9
+      - firstorder_Variance
+      - firstorder_Min
+      - firstorder_Range
+      - firstorder_10Percentile
+      - firstorder_75Percentile
+      - firstorder_Skewness
+      - firstorder_Kurtosis
+      - firstorder_Energy
+      - firstorder_Entropy
+  GLCM texture               n= 4
+      - glcm_contrast_d1
+      - glcm_homogeneity_d3
+      - glcm_correlation_d3
+      - glcm_ASM_d3
+  Shape 2D                   n= 6
+      - shape2D_Eccentricity
+      - shape2D_Solidity
+      - shape2D_Extent
+      - shape2D_MajorAxisLength
+      - shape2D_MinorAxisLength
+      - shape2D_Elongation
+
+CNN         Category                   med|r|  [95% CI]          frac>0.5  [95% CI]        
+----------------------------------------------------------------------------------------------------
+Pretrained  First-order intensity       0.199  [0.195,0.215]     0.10%  [0.00%,0.29%]
+Pretrained  GLCM texture                0.189  [0.182,0.203]     1.42%  [0.83%,2.83%]
+Pretrained  Shape 2D                    0.194  [0.188,0.205]     4.88%  [4.25%,6.25%]
+Fine-tuned  First-order intensity       0.430  [0.416,0.448]    36.52%  [33.05%,40.09%]
+Fine-tuned  GLCM texture                0.381  [0.361,0.410]    12.60%  [6.61%,22.68%]
+Fine-tuned  Shape 2D                    0.345  [0.315,0.377]    10.45%  [6.27%,16.61%]
+
+Headline interpretation:
+  Fine-tuned CNN aligns most strongly with:
+    - First-order intensity     (frac>0.5 = 36.52%, median |r| = 0.430)
+    - GLCM texture              (frac>0.5 = 12.60%, median |r| = 0.381)
+    - Shape 2D                  (frac>0.5 = 10.45%, median |r| = 0.345)

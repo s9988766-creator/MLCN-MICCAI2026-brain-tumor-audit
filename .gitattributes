@@ -1,0 +1,18 @@
+# Normalize line endings in the repo; check out native on each machine.
+# This is what keeps a Windows <-> Colab/Linux round trip from showing every
+# line of every script as changed.
+* text=auto
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+*.txt  text eol=lf
+*.cff  text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+*.png  binary
+*.mat  binary
+*.pdf  binary
+*.docx binary
+*.pptx binary

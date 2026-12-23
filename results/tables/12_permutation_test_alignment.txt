@@ -1,0 +1,26 @@
+Permutation Test for CNN ↔ Radiomic Alignment
+============================================================
+
+Samples (val + test): 993
+CNN dimension:        2048
+Radiomics features:   19
+Permutations:         500
+
+Null hypothesis: there is no CNN ↔ radiomic correspondence
+  (achieved by shuffling radiomic row order).
+
+Significance code: *** p<0.001  ** p<0.01  * p<0.05
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Pretrained    median_max_r      obs=0.2469  null=0.0590±0.0023  z=+81.90  p=0.00200   ** 
+Pretrained    max_max_r         obs=0.8352  null=0.1337±0.0094  z=+74.52  p=0.00200   ** 
+Pretrained    frac_above_05     obs=0.0522  null=0.0000±0.0000  z=+52246093750.00  p=0.00200   ** 
+Pretrained    frac_above_03     obs=0.3545  null=0.0000±0.0000  z=+354492187500.00  p=0.00200   ** 
+Fine-tuned    median_max_r      obs=0.4989  null=0.0601±0.0072  z=+60.85  p=0.00200   ** 
+Fine-tuned    max_max_r         obs=0.7798  null=0.1254±0.0123  z=+53.37  p=0.00200   ** 
+Fine-tuned    frac_above_05     obs=0.4961  null=0.0000±0.0000  z=+496093750000.00  p=0.00200   ** 
+Fine-tuned    frac_above_03     obs=0.9546  null=0.0000±0.0000  z=+954589843750.00  p=0.00200   ** 
+
+Interpretation:
+  Fine-tuned frac>0.5 = 49.6% is 496093750000.0 σ above the null mean (0.00%); p = 0.00200.
+  → CNN ↔ radiomic alignment is highly significant; this is not a chance pattern.
